@@ -1,6 +1,6 @@
 # Car Chief Setup Helper
 
-Open setup notebook and adviser for iRacing. It runs on your racing PC and you use it in a browser, on that PC or on an iPad at the rig. Starts with the ARCA car.
+Open setup notebook and adviser for iRacing. It runs on your racing PC and you use it in a browser, on that PC or on an iPad at the rig. Starts with the ARCA Menards Series car.
 
 ## Get started (for drivers)
 1. Download `CarChief-Portable.zip` from the Releases page.

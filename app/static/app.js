@@ -115,7 +115,7 @@ async function garage() {
   let list;
   try { list = await api("GET", "/setups"); } catch (e) { return toast(e.message); }
   const row = s => h("button", {class: "row", onclick: () => openSetup(s.id)},
-    h("span", {}, h("b", {}, s.track), h("span", {class: "dim"}, `${s.name}, ${s.author ? `from ${s.author}, ` : ""}version ${s.rev}`)),
+    h("span", {}, h("b", {}, s.track), h("span", {class: "dim"}, car(s.car).name), h("span", {class: "dim"}, `${s.name}, ${s.author ? `from ${s.author}, ` : ""}version ${s.rev}`)),
     h("span", {class: "rowfeel"}, strip(s.last), h("span", {}, s.last ? feelWords(s.last) : "No runs yet")),
     h("span", {class: "lap"}, s.best));
   const pick = h("input", {type: "file", accept: ".json,application/json", hidden: true, "aria-label": "Setup file", onchange: async () => {
@@ -153,7 +153,7 @@ function newSetup() {
     for (const [k, v] of [["track", g.track], ["name", g.name.replace(/\.sto$/i, "")], ["track_type", g.track_type]]) if (v) form.elements[k].value = v;
     found.replaceChildren(h("b", {}, `${n} settings read from iRacing`), h("span", {class: "dim"}, (g.fixed ? "This is the session's fixed setup. " : "") + "Check the names below, then create it."));
   });
-  show(header(), h("main", {class: "page"}, h("h1", {}, "New setup"), form = h("form", {class: "panel stack", onsubmit: act(async ev => {
+  show(header(), h("main", {class: "page"}, h("h1", {}, "New setup"), cars.length === 1 && h("p", {class: "dim"}, cars[0].name), form = h("form", {class: "panel stack", onsubmit: act(async ev => {
     const {id} = await api("POST", "/setups", {...Object.fromEntries(new FormData(ev.target)), vals});
     if (Object.keys(vals).length) await keepFile(id, "Setup created");
     openSetup(id, "sheet");

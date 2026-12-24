@@ -1,6 +1,6 @@
 # Roadmap
 
-Current version: 0.7.0. The exe was built on the normal PC and starts there (December 23, 2026). It has not been tried with iRacing running.
+Current version: 0.7.1. Version 0.7.0 was built on the normal PC and starts there (December 23, 2026). The app has not been tried with iRacing running.
 
 ## Now: get a working exe, on the normal PC
 - [x] Set up Python and run the tests.
@@ -25,7 +25,7 @@ Use the ARCA car in a test session with an open setup saved in iRacing.
 ## Then: put it on GitHub
 - [x] Add `.github/workflows/build.yml`.
 - [x] Create the repository and push with Sourcetree. It's `artlevandoski/car-chief-setup-helper`, branch `master`.
-- [ ] Check that GitHub builds it and that Releases has `CarChief-Portable.zip`.
+- [x] Check that GitHub builds it and that Releases has `CarChief-Portable.zip`.
 - [ ] Have one teammate try it.
 
 ## Later (ideas, not decided)

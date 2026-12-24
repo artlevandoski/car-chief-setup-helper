@@ -1,6 +1,6 @@
 {
   "id": "arca",
-  "name": "ARCA Series car",
+  "name": "ARCA Menards Series",
   "manual": "https://s100.iracing.com/wp-content/uploads/2025/03/ARCA_25_Manual_V1.pdf",
   "track_types": [
     {"id": "super", "name": "Superspeedway"},
