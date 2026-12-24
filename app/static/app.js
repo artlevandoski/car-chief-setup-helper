@@ -256,7 +256,8 @@ function askBox(last) {
     toast(ok ? "Copied. Paste it into your AI app." : "Select the text and copy it.");
   });
   return h("details", {}, h("summary", {}, "Ask your own AI app"), h("div", {},
-    h("p", {class: "dim"}, "Copies this setup, its runs and your question as text. Nothing is sent from Car Chief."), q, h("p", {}), h("button", {onclick: copy}, "Copy question"), pasteBox));
+    h("p", {class: "dim"}, "Copies this setup, its runs and your question as text. Nothing is sent from Car Chief."), q, h("p", {}), h("button", {onclick: copy}, "Copy question"),
+    h("div", {class: "src gap"}, "Your AI app's own limits or charges may apply."), pasteBox));
 }
 const SKY = {clear: "Clear", partly: "Partly cloudy", mostly: "Mostly cloudy", overcast: "Overcast"};
 const clock = t => { const [H, M] = t.split(":").map(Number); return `${H % 12 || 12}:${String(M).padStart(2, "0")} ${H < 12 ? "AM" : "PM"}`; };

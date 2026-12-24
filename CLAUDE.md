@@ -12,6 +12,8 @@ This project is developed and built on Arthur's normal PC. iRacing runs on a sep
 - He uses Sourcetree. Don't commit or push. Give him a commit message whenever files change.
 - Keep the app portable: no installer, nothing written outside its own folder except the setup files he asks to put in iRacing.
 - Don't add an AI service or API key. He had that removed. "Ask your own AI app" only copies text.
+- Keep `README.md` current. It is the main page on GitHub and the only README. When a change affects what a driver sees or does, update it in the same commit, including the pictures in `docs/images`.
+- Give every new version its own list in `CHANGELOG.md`, under `## number (date)`, in words a driver understands. GitHub copies it onto the release, replacing notes typed there by hand. A test fails if the current version has no list.
 - When he says "wrap up", follow `AGENTS.md` in the Dropbox folder.
 
 ## Commands

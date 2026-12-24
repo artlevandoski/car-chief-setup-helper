@@ -343,3 +343,10 @@ def test_tires_before_any_reading():
     full = Sim({f"{t}{n}{x}": v for t in ("RF", "RR") for n, v in (("tempC", 85.0), ("wear", 0.99)) for x in "LMR"})
     assert iracing.tires(full) == {"rf_in": 185, "rf_temp": 185, "rf_out": 185, "rf_wear": 99.0, "rr_in": 185, "rr_temp": 185, "rr_out": 185, "rr_wear": 99.0}
     assert iracing.tires(Sim()) == {} and iracing.tires(Sim({k: (1.0 if "wear" in k else 23.0) for k in full})) == {}
+
+
+def test_this_version_has_a_whats_new_list():
+    from app import __version__
+    text = (pathlib.Path(__file__).parent.parent / "CHANGELOG.md").read_text(encoding="utf-8")
+    section = text.split(f"\n## {__version__} (", 1)[1].split("\n## ", 1)[0]
+    assert "\n- " in section

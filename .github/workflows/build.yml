@@ -22,5 +22,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           v="v$(sed -n 's/.*"\(.*\)".*/\1/p' app/__init__.py)"
-          gh release view "$v" >/dev/null 2>&1 || gh release create "$v" --target "$GITHUB_SHA" --title "Car Chief Setup Helper $v" --notes "Download CarChief-Portable.zip, choose Extract All, then run CarChief.exe."
+          {
+            echo "## What's new"
+            tr -d '\r' < CHANGELOG.md | awk -v n="${v#v}" '/^## /{on=($2==n);next} on'
+            echo "## Download"
+            echo "Download CarChief-Portable.zip below, choose Extract All, then run CarChief.exe. To update, quit Car Chief and unzip over your old folder. Your setups stay."
+          } > notes.md
+          if gh release view "$v" >/dev/null 2>&1; then
+            gh release edit "$v" --notes-file notes.md
+          else
+            gh release create "$v" --target "$GITHUB_SHA" --title "Car Chief Setup Helper $v" --notes-file notes.md
+          fi
           gh release upload "$v" dist/CarChief-Portable.zip --clobber
