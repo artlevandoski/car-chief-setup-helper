@@ -23,8 +23,8 @@ Use the ARCA car in a test session with an open setup saved in iRacing.
 - [ ] Note how far one click moves each setting, then correct `steps` in `app/cars/arca.json`.
 
 ## Then: put it on GitHub
-- [ ] Add `.github/workflows/build.yml`. It couldn't be copied to Arthur's PC remotely. Its text is in the handoff note in the Dropbox inbox. Ask him first.
-- [ ] Create the repository `car-chief` and push with Sourcetree.
+- [x] Add `.github/workflows/build.yml`.
+- [x] Create the repository and push with Sourcetree. It's `artlevandoski/car-chief-setup-helper`, branch `master`.
 - [ ] Check that GitHub builds it and that Releases has `CarChief-Portable.zip`.
 - [ ] Have one teammate try it.
 

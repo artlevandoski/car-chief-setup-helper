@@ -1,0 +1,26 @@
+name: Build portable Windows app
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Build and test
+        shell: pwsh
+        run: ./packaging/build.ps1
+      - name: Publish on the Releases page
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="v$(sed -n 's/.*"\(.*\)".*/\1/p' app/__init__.py)"
+          gh release view "$v" >/dev/null 2>&1 || gh release create "$v" --target "$GITHUB_SHA" --title "Car Chief Setup Helper $v" --notes "Download CarChief-Portable.zip, choose Extract All, then run CarChief.exe."
+          gh release upload "$v" dist/CarChief-Portable.zip --clobber
