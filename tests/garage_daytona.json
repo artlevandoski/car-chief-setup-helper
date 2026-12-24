@@ -1,0 +1,102 @@
+{
+ "UpdateCount": 4,
+ "Tires": {
+  "LeftFront": {
+   "ColdPressure": "207 kPa",
+   "LastHotPressure": "207 kPa",
+   "LastTempsOMI": "23C, 23C, 23C",
+   "TreadRemaining": "100%, 100%, 100%"
+  },
+  "LeftRear": {
+   "ColdPressure": "207 kPa",
+   "LastHotPressure": "207 kPa",
+   "LastTempsOMI": "23C, 23C, 23C",
+   "TreadRemaining": "100%, 100%, 100%"
+  },
+  "RightFront": {
+   "ColdPressure": "358 kPa",
+   "LastHotPressure": "358 kPa",
+   "LastTempsIMO": "23C, 23C, 23C",
+   "TreadRemaining": "100%, 100%, 100%"
+  },
+  "RightRear": {
+   "ColdPressure": "358 kPa",
+   "LastHotPressure": "358 kPa",
+   "LastTempsIMO": "23C, 23C, 23C",
+   "TreadRemaining": "100%, 100%, 100%"
+  }
+ },
+ "Chassis": {
+  "Front": {
+   "BallastForward": "1105 mm",
+   "NoseWeight": "54.2%",
+   "CrossWeight": "53.7%",
+   "SteeringRatio": 601,
+   "SteeringOffset": "+10\u00b0",
+   "FrontBrakeBias": "65.0%"
+  },
+  "LeftFront": {
+   "CornerWeight": "4085 N",
+   "RideHeight": "131 mm",
+   "SpringPerchOffset": "-165 mm",
+   "SpringRate": "1488 N/mm",
+   "SpringAngle": "115\u00b0",
+   "LsCompression": "5 clicks",
+   "HsCompSlope": "7 clicks",
+   "LsRebound": "10 clicks",
+   "HsReboundSlope": "7 clicks",
+   "Camber": "+5.0\u00b0",
+   "Caster": "+7.3\u00b0",
+   "ToeIn": "-1 mm"
+  },
+  "LeftRear": {
+   "CornerWeight": "4004 N",
+   "RideHeight": "158 mm",
+   "SpringPerchOffset": "-113 mm",
+   "SpringRate": "140 N/mm",
+   "LsCompression": "3 clicks",
+   "HsCompSlope": "6 clicks",
+   "LsRebound": "2 clicks",
+   "HsReboundSlope": "4 clicks",
+   "Camber": "+1.9\u00b0",
+   "ToeIn": "-0 mm",
+   "TrackBar": "149 mm"
+  },
+  "FrontArb": {
+   "Diameter": "51 mm",
+   "LinkSlack": "5 mm",
+   "Preload": "0.0 Nm",
+   "Attach": 1
+  },
+  "RightFront": {
+   "CornerWeight": "4193 N",
+   "RideHeight": "140 mm",
+   "SpringPerchOffset": "-91 mm",
+   "SpringRate": "1488 N/mm",
+   "SpringAngle": "65\u00b0",
+   "LsCompression": "5 clicks",
+   "HsCompSlope": "7 clicks",
+   "LsRebound": "10 clicks",
+   "HsReboundSlope": "7 clicks",
+   "Camber": "-3.6\u00b0",
+   "Caster": "+9.8\u00b0",
+   "ToeIn": "-1 mm"
+  },
+  "RightRear": {
+   "CornerWeight": "2992 N",
+   "RideHeight": "167 mm",
+   "SpringPerchOffset": "-137 mm",
+   "SpringRate": "525 N/mm",
+   "LsCompression": "3 clicks",
+   "HsCompSlope": "6 clicks",
+   "LsRebound": "2 clicks",
+   "HsReboundSlope": "4 clicks",
+   "Camber": "-1.9\u00b0",
+   "ToeIn": "+0 mm",
+   "TrackBar": "103 mm"
+  },
+  "Rear": {
+   "RearEndRatio": 3.15
+  }
+ }
+}

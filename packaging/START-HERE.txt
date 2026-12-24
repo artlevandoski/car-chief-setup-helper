@@ -1,0 +1,17 @@
+CAR CHIEF SETUP HELPER
+
+Start:   double-click CarChief.exe. It opens in your browser, with an icon near the clock.
+         If Windows says it protected your PC, choose More info, then Run anyway.
+         If Windows Firewall asks, allow private networks so an iPad can connect.
+
+Move:    quit the app from the icon near the clock, then move the whole folder.
+         Keep it out of Program Files.
+
+Update:  quit the app, then unzip the new version over this folder. Your setups stay.
+
+Backup:  quit the app and copy the Data folder. It holds all your setups.
+
+Share:   send teammates the original download, not this folder. Once you've used the app,
+         this folder holds your own setups. To share one setup, use Export in the app.
+
+Remove:  untick "Start with Windows" in the icon menu if you turned it on, quit, and delete the folder.
