@@ -229,13 +229,14 @@ def test_tire_readings():
     pc = TestClient(app, **PC)
     sid = pc.post("/api/setups", json=BASE).json()["id"]
     assert pc.post(f"/api/setups/{sid}/runs", json={"rf_wear": 101}).status_code == 422
-    rid = pc.post(f"/api/setups/{sid}/runs", json={"entry": "loose", "rf_wear": 90, "rr_wear": 80, "rf_in": 210}).json()["id"]
+    rid = pc.post(f"/api/setups/{sid}/runs", json={"entry": "loose", "rf_wear": 90, "rr_wear": 80, "rf_in": 210, "lf_in": 158, "lr_wear": 97}).json()["id"]
     assert pc.get(f"/api/runs/{rid}/advice").json()["driver"][0]["phase"] == "entry"
     text = pc.post(f"/api/runs/{rid}/prompt", json={}).json()["text"]
-    assert "RR tread left % 80" in text and "Driving tip already shown for entry" in text
+    assert "RR tread left % 80" in text and "LF inside F 158" in text and "LR tread left % 97" in text and "Driving tip already shown for entry" in text
     f = pc.get(f"/api/setups/{sid}/export").json()
     new = pc.post("/api/import", json=f).json()["id"]
-    assert pc.get(f"/api/setups/{new}").json()["runs"][0]["rr_wear"] == 80
+    r = pc.get(f"/api/setups/{new}").json()["runs"][0]
+    assert (r["rr_wear"], r["lf_in"], r["lr_wear"]) == (80, 158, 97)
 
 def test_runs_saved_by_older_versions_still_work():
     from app import main
@@ -342,6 +343,10 @@ def test_tires_before_any_reading():
         def __getitem__(self, k): return self.get(k)
     full = Sim({f"{t}{n}{x}": v for t in ("RF", "RR") for n, v in (("tempC", 85.0), ("wear", 0.99)) for x in "LMR"})
     assert iracing.tires(full) == {"rf_in": 185, "rf_temp": 185, "rf_out": 185, "rf_wear": 99.0, "rr_in": 185, "rr_temp": 185, "rr_out": 185, "rr_wear": 99.0}
+    # Inside is the edge nearest the car: the right edge on left side tires. A tire that hasn't been measured is left out.
+    left = Sim(full | {f"LF{n}{x}": v for x, c, w in (("L", 90.0, 0.97), ("M", 80.0, 0.98), ("R", 70.0, 0.99)) for n, v in (("tempC", c), ("wear", w))})
+    got = iracing.tires(left)
+    assert (got["lf_in"], got["lf_temp"], got["lf_out"], got["lf_wear"]) == (158, 176, 194, 98.0) and got["rr_in"] == 185 and "lr_in" not in got
     assert iracing.tires(Sim()) == {} and iracing.tires(Sim({k: (1.0 if "wear" in k else 23.0) for k in full})) == {}
 
 

@@ -66,7 +66,7 @@ With the car loaded in iRacing on the same PC, Car Chief can read the whole gara
 | **Setup sheet > Load from iRacing** | Updates the sheet. Press Save setup to keep it as a new version. |
 | **At the track > Check iRacing's garage** | Checks off the change you're trying, warns if something else moved, and saves it. |
 | **At the track > Read from iRacing** | Fills in the time of day, weather, track, fuel and session. |
-| **At the track > Read tires** | Fills in right side temps and tread. iRacing only takes new readings when you pit. |
+| **At the track > Read tires** | Fills in temps and tread for all four tires. iRacing only takes new readings when you pit. |
 | **History > Put in iRacing** | Copies a version's own `.sto` file into a `Car Chief` folder in your iRacing setups. It never replaces a file. |
 
 iRacing doesn't let other programs change the garage or write setup files, so you still make the changes yourself.

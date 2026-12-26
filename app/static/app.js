@@ -264,12 +264,13 @@ const clock = t => { const [H, M] = t.split(":").map(Number); return `${H % 12 |
 const conditionBits = r => [r.session, r.time_of_day && clock(r.time_of_day), SKY[r.sky], r.track_temp != null && `track ${r.track_temp}°`, r.air_temp != null && `air ${r.air_temp}°`,
   r.wind != null && `wind ${r.wind} mph${r.wind_dir ? " from " + r.wind_dir : ""}`, r.humidity != null && `humidity ${r.humidity}%`, r.rubber && `rubber: ${r.rubber}`, r.fuel != null && `fuel ${r.fuel} gal`].filter(Boolean);
 
-const TIRES = ["rf_in", "rf_temp", "rf_out", "rf_wear", "rr_in", "rr_temp", "rr_out", "rr_wear"];
+const CORNERS = ["lf", "rf", "lr", "rr"], TIRES = CORNERS.flatMap(k => ["in", "temp", "out", "wear"].map(f => `${k}_${f}`));
 function tireBits(r) {
-  return ["rf", "rr"].flatMap(k => {
-    const t = [r[k + "_in"], r[k + "_temp"], r[k + "_out"]], n = k.toUpperCase();
-    return [t.every(x => x != null) ? `${n} ${t.join("/")}°` : t[1] != null && `${n} ${t[1]}°`, r[k + "_wear"] != null && `${n} tread ${r[k + "_wear"]}%`];
-  }).filter(Boolean);
+  return CORNERS.flatMap(k => {
+    const t = [r[k + "_in"], r[k + "_temp"], r[k + "_out"]], wear = r[k + "_wear"];
+    const bits = [t.every(x => x != null) ? t.join("/") + "°" : t[1] != null && t[1] + "°", wear != null && `tread ${wear}%`].filter(Boolean);
+    return bits.length ? [`${k.toUpperCase()} ${bits.join(", ")}`] : [];
+  });
 }
 const driverTips = a => a.driver && a.driver.length > 0 && h("div", {class: "tip"}, h("h3", {}, "Try it from the driver's seat first"), a.driver.map(d => h("p", {}, a.driver.length > 1 && h("b", {}, cap(d.phase) + ": "), d.text)));
 function trackTab(s, c, savedAdvice) {
@@ -351,14 +352,16 @@ function trackTab(s, c, savedAdvice) {
       field("Best lap", {name: "best_lap", maxlength: 20}), field("Laps", {name: "laps", inputmode: "numeric", pattern: "[0-9]*"}),
       num_("Valence height, inches", "valence"), num_("Rear height at speed, inches", "rear_height")),
       h("div", {class: "tires"}, ["Tires after a run", "Inside °F", "Middle °F", "Outside °F", "Tread %"].map(x => h("span", {class: "dim"}, x)),
-        [["RF", "rf"], ["RR", "rr"]].map(([n, k]) => [h("b", {}, n), [["in", "inside temp"], ["temp", "middle temp"], ["out", "outside temp"], ["wear", "tread left"]].map(([f, t]) =>
+        CORNERS.map(k => [k.toUpperCase(), k]).map(([n, k]) => [h("b", {}, n), [["in", "inside temp"], ["temp", "middle temp"], ["out", "outside temp"], ["wear", "tread left"]].map(([f, t]) =>
           h("input", {name: `${k}_${f}`, "aria-label": `${n} ${t}`, inputmode: "decimal", autocomplete: "off", pattern: "[0-9]*[.]?[0-9]+", title: "A number"}))])),
       h("div", {class: "bar gap"}, h("button", {type: "button", onclick: act(async () => {
         const t = await api("GET", "/iracing/tires"), ks = Object.keys(t);
         if (!ks.length) return toast("iRacing hasn't measured these tires yet. It does that when you pit.");
         const seen = s.runs.find(r => ks.some(k => r[k] != null));
-        if (seen && ks.every(k => seen[k] === t[k])) return toast("These are the same readings as an earlier run. iRacing takes new ones when you pit.");
+        if (seen && ks.every(k => seen[k] == null || seen[k] === t[k])) /* runs from 0.7.1 and earlier have no left side */ return toast("These are the same readings as an earlier run. iRacing takes new ones when you pit.");
         for (const k of ks) form.elements[k].value = t[k];
+        const missing = CORNERS.filter(k => t[k + "_wear"] == null);
+        if (missing.length) toast(`iRacing hasn't measured ${missing.map(k => k.toUpperCase()).join(", ")} yet.`);
         if (touched) preview();
       })}, "Read tires"), h("span", {class: "src"}, "From your last pit stop. Pit first, or you'll get old numbers.")),
       h("div", {class: "gap"}, field("Notes", {tag: "textarea", name: "notes", maxlength: 2000}))),
@@ -497,7 +500,7 @@ function historyTab(s, c) {
       h("div", {}, strip(r), h("b", {class: "gap small"}, feelWords(r))),
       h("div", {}, h("b", {}, t || "No change picked"), h("span", {class: "dim"}, `Version ${r.rev}${r.laps ? `, ${r.laps} laps` : ""}`), r.notes && h("span", {}, r.notes)),
       h("div", {class: "result"}, r.verdict ? [svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="${ICON[r.verdict]}" fill="none" stroke="${INK[r.verdict]}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`), cap(r.verdict)] : ""),
-      h("div", {class: "soft"}, when(r.at), h("br"), [conditionBits(r).join(", "), ...tireBits(r)].filter(Boolean).join(", ")),
+      h("div", {class: "soft"}, when(r.at), h("br"), conditionBits(r).join(", "), tireBits(r).map(t => h("div", {}, t))),
       h("button", {class: "plain danger", onclick: act(async () => { if (confirm("Delete this run?")) { await api("DELETE", "/runs/" + r.id); openSetup(s.id, "history"); } })}, "Delete"));
   };
   const fileBar = r => s.files[r.rev] ? h("div", {class: "bar filebar"}, h("button", {onclick: act(async () => {

@@ -52,15 +52,15 @@ def garage(ir):
 
 
 def tires(ir):
-    """Right-side temps and tread. iRacing only updates these when the crew takes them, so they describe the last stop."""
+    """Temps and tread for each measured tire. iRacing only updates these when the crew takes them, so they describe the last stop."""
     out = {}
-    for t in ("rf", "rr"):
+    for t in ("lf", "rf", "lr", "rr"):
         T = t.upper()
-        temps = [ir[f"{T}tempC{x}"] for x in "LMR"]  # on the right side, left is the inside edge
+        temps = [ir[f"{T}tempC{x}"] for x in "LMR"]  # left, middle and right edge, seen from the driver's seat
         wear = [ir[f"{T}wear{x}"] for x in "LMR"]
         if not all(isinstance(x, (int, float)) and math.isfinite(x) for x in temps + wear) or min(wear) <= 0 or min(wear) >= 1:
-            return {}  # nothing measured yet
-        for name, v in zip(("in", "temp", "out"), temps):
+            continue  # this tire hasn't been measured yet
+        for name, v in zip(("in", "temp", "out"), temps if t[0] == "r" else temps[::-1]):  # inside is the edge nearest the car
             out[f"{t}_{name}"] = round(v * 9 / 5 + 32)
         out[f"{t}_wear"] = round(min(1, sum(wear) / 3) * 100, 1)
     return out

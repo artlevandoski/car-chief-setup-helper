@@ -23,8 +23,8 @@ def build_prompt(car, setup, advice, question=""):
         out += ["", f"SETUP NOTES: {setup['notes'][:1500]}"]
     out += ["", "RUNS, newest first:"]
     labels = {"best_lap": "best lap", "laps": "laps", "session": "session", "time_of_day": "time of day", "sky": "sky", "track_temp": "track temp F", "air_temp": "air temp F",
-              "humidity": "humidity %", "wind": "wind mph", "wind_dir": "wind from", "rubber": "track rubber", "fuel": "fuel gal", "rf_in": "RF inside F", "rf_temp": "RF middle F", "rf_out": "RF outside F",
-              "rr_in": "RR inside F", "rr_temp": "RR middle F", "rr_out": "RR outside F", "rf_wear": "RF tread left %", "rr_wear": "RR tread left %",
+              "humidity": "humidity %", "wind": "wind mph", "wind_dir": "wind from", "rubber": "track rubber", "fuel": "fuel gal",
+              **{f"{t}_{k}": f"{t.upper()} {n}" for t in ("lf", "rf", "lr", "rr") for k, n in (("in", "inside F"), ("temp", "middle F"), ("out", "outside F"), ("wear", "tread left %"))},
               "valence": "valence in", "rear_height": "rear height in"}
     for r in setup["runs"][:10]:
         line = f"- version {r['rev']}: entry {r['entry']}, center {r['center']}, exit {r['exit']}"

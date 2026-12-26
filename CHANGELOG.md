@@ -2,6 +2,11 @@
 
 The newest version is at the top. GitHub copies each version's list onto its release page.
 
+## 0.7.2 (December 26, 2026)
+
+- Read tires now fills in all four tires. Before, it only read the right side.
+- History, shared setup files and Ask your own AI app include the left side tires too.
+
 ## 0.7.1 (December 24, 2026)
 
 - The car is now called ARCA Menards Series.

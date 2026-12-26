@@ -1,6 +1,6 @@
 # Roadmap
 
-Current version: 0.7.1. Version 0.7.0 was built on the normal PC and starts there (December 23, 2026). The app has not been tried with iRacing running.
+Current version: 0.7.2. Version 0.7.0 was built on the normal PC and starts there (December 23, 2026). The app has not been tried with iRacing running.
 
 ## Now: get a working exe, on the normal PC
 - [x] Set up Python and run the tests.
@@ -8,7 +8,7 @@ Current version: 0.7.1. Version 0.7.0 was built on the normal PC and starts ther
 - [x] Unzip `CarChief-Portable.zip` outside this folder and start it as a trial copy. It's in `G:\Projects\Car Chief Trial`.
 - [x] Try the iRacing buttons with `tools/replay_ibt.py` and Arthur's Daytona file.
 - [ ] Check the icon near the clock: Open, Connect an iPad, Start with Windows, Open data folder, Quit.
-- [ ] Connect the iPad. Check the firewall prompt, the code, and the Home Screen icon.
+- [x] Connect the iPad. Check the firewall prompt, the code, and the Home Screen icon.
 
 ## Next: test on the racing PC, with iRacing running
 Copy `CarChief-Portable.zip` over, unzip it outside Program Files, start it, and connect the iPad to that copy. Nothing else needs installing there.
@@ -18,7 +18,7 @@ Use the ARCA car in a test session with an open setup saved in iRacing.
 - [ ] Setup sheet > Load from iRacing after changing one thing.
 - [ ] At the track > Check iRacing's garage while trying a suggestion.
 - [ ] History > Put in iRacing, then load that file from the garage's Car Chief folder. This is the least certain step.
-- [ ] Read tires after a pit stop, and again after returning to the garage without stopping.
+- [ ] Read tires after a pit stop, check all four against iRacing's own tire numbers, and again after returning to the garage without stopping.
 - [ ] Try the pit stop card's wedge advice, and note which way the pit menu's numbers move the car.
 - [ ] Note how far one click moves each setting, then correct `steps` in `app/cars/arca.json`.
 
